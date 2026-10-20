@@ -266,6 +266,21 @@ include:
 
 - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/custom-release@$CI_COMMIT_SHA
   inputs:
+    name: python-3.14
+    command: |
+      curl --silent --show-error --location --fail \
+          --url "https://api.github.com/repos/indygreg/python-build-standalone/releases/latest" \
+      | jq --raw-output '.assets[].name' \
+      | grep -E -- '-x86_64-unknown-linux-musl-install_only.tar.gz$' \
+      | tr + . \
+      | cut -d- -f2 \
+      | grep -v '[a-z]' \
+      | grep "^3.14." \
+      | sort -V \
+      | tail -n 1
+
+- component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/custom-release@$CI_COMMIT_SHA
+  inputs:
     name: python
     command: |
       curl --silent --show-error --location --fail \
