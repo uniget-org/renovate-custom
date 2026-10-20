@@ -204,7 +204,8 @@ include:
     name: nodejs-lts
     command: |
       curl --silent --location --fail https://github.com/nodejs/Release/raw/main/schedule.json \
-      | jq -r 'to_entries[] | select(.value.maintenance > (now | todate)) | select(.value.lts != null) | select(.value.lts < (now | todate)) | .key' \
+      | jq -r 'to_entries[] | select(.value.lts != null) | select(.value.lts < (now | todate)) | .key' \
+      | tail -n 1 \
       | xargs -I{} \
           git ls-remote https://github.com/nodejs/node "refs/tags/{}.*" \
       | grep -v '{}$' \
