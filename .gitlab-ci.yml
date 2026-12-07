@@ -244,9 +244,11 @@ include:
       | jq -r '
           [
             .versions[] | 
-            select(.version.support.status == "SUPPORTED") ] | 
-            .[0] | 
-            "\(.version.id)-\(.builds[-1])"
+            select(.version.support.status == "SUPPORTED") |
+            select(.version.id | test("^\\d+\\.\\d+(\\.\\d+)?$"))
+          ] | 
+          .[0] | 
+          "\(.version.id)-\(.builds[-1])"
       '
 
 - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/custom-release@$CI_COMMIT_SHA
