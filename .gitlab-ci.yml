@@ -154,6 +154,14 @@ include:
 
 - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/custom-release@$CI_COMMIT_SHA
   inputs:
+    name: kiro
+    command: |
+      curl --silent --show-error --fail \
+          https://desktop-release.q.us-east-1.amazonaws.com/latest/manifest.json \
+      | jq --raw-output '.version'
+
+- component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/custom-release@$CI_COMMIT_SHA
+  inputs:
     name: namespace
     command: |
       curl --silent --show-error --location --fail https://github.com/namespacelabs/homebrew-namespace/raw/main/nsc.rb \
